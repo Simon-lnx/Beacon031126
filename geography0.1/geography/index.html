@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>География Кыргызстана · Beacon</title>
+  <meta name="description" content="Beacon: интерактивная карта Кыргызстана для изучения географии.">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Выбранная тема применяется до отрисовки страницы, чтобы не было вспышки белого. -->
+  <script>
+    try {
+      var t = localStorage.getItem('beacon-theme');
+      document.documentElement.dataset.theme = (t === 'dark') ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/map.css">
+</head>
+<body>
+  <script src="icons/icons.js"></script>
+  <a class="skip-link" href="#map">Перейти к карте</a>
+
+  <div class="app" id="app">
+
+    <!-- ===== Верхняя панель ===== -->
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-btn" id="menu-btn"
+              aria-label="Открыть слои карты" aria-expanded="false" aria-controls="sidebar">
+        <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+      </button>
+
+      <!-- "../" ведёт на главную страницу проекта -->
+      <a class="brand" href="../" aria-label="Beacon, на главную">
+        <span class="icon-glow glow-always"><svg class="icon" aria-hidden="true"><use href="#beacon"/></svg></span>
+        <span class="brand-name">Beacon</span>
+      </a>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <h1 class="page-title">География Кыргызстана</h1>
+
+      <span class="topbar-spacer"></span>
+
+      <button type="button" class="icon-btn glow-host theme-btn" id="theme-toggle" aria-label="Включить тёмную тему">
+        <span class="icon-glow i-sun"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg></span>
+        <span class="icon-glow i-moon"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></span>
+      </button>
+    </header>
+
+    <!-- ===== Левая панель: слои карты ===== -->
+    <aside class="sidebar" id="sidebar" aria-label="Слои карты">
+      <h2 class="side-title">Слои карты</h2>
+
+      <ul class="layers">
+
+        <!-- Полезные ископаемые: раскрывающаяся группа -->
+        <li class="layer is-open" data-layer="minerals">
+          <div class="layer-row glow-host is-on">
+            <button type="button" class="layer-main" id="minerals-trigger"
+                    aria-expanded="true" aria-controls="minerals-body" data-accordion>
+              <span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#gem"/></svg></span>
+              <span class="layer-name">Полезные ископаемые</span>
+              <svg class="icon chev" aria-hidden="true"><use href="#chevron-down"/></svg>
+            </button>
+            <button type="button" class="switch" role="switch" aria-checked="true"
+                    aria-label="Показывать полезные ископаемые на карте" data-layer-switch="minerals"></button>
+          </div>
+
+          <div class="acc-body" id="minerals-body" role="region" aria-labelledby="minerals-trigger">
+            <div class="acc-inner">
+              <div class="acc-tools">
+                <button type="button" class="text-btn" data-minerals-all>Все</button>
+                <button type="button" class="text-btn" data-minerals-none>Снять</button>
+              </div>
+              <ul class="minerals">
+                <li><button type="button" class="mineral glow-host" data-mineral="gold" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#gold"/></svg></span><span>Золото</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="metal" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#metal"/></svg></span><span>Металл</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="coal" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#coal"/></svg></span><span>Уголь</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="lignite" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#lignite"/></svg></span><span>Бурый уголь</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="cement" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#cement"/></svg></span><span>Цемент</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="antimony" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#antimony"/></svg></span><span>Сурьма</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="mercury" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#mercury"/></svg></span><span>Ртуть</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="aluminium" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#aluminium"/></svg></span><span>Алюминий</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="oil" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#oil"/></svg></span><span>Нефть</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="gas" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#gas"/></svg></span><span>Газ</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="tungsten" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#tungsten"/></svg></span><span>Вольфрам</span></button></li>
+                <li><button type="button" class="mineral glow-host" data-mineral="marble" aria-pressed="true"><span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#marble"/></svg></span><span>Мрамор</span></button></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <!-- Области вместе с границами соседей: один переключатель -->
+        <li class="layer" data-layer="regions">
+          <button type="button" class="layer-row layer-row--single glow-host" role="switch"
+                  aria-checked="false" data-layer-switch="regions">
+            <span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#borders"/></svg></span>
+            <span class="layer-name">Области и границы с соседями</span>
+            <span class="switch" aria-hidden="true"></span>
+          </button>
+        </li>
+
+        <!-- Районы -->
+        <li class="layer" data-layer="districts">
+          <button type="button" class="layer-row layer-row--single glow-host" role="switch"
+                  aria-checked="false" data-layer-switch="districts">
+            <span class="icon-glow"><svg class="icon" aria-hidden="true"><use href="#districts"/></svg></span>
+            <span class="layer-name">Районы</span>
+            <span class="switch" aria-hidden="true"></span>
+          </button>
+        </li>
+
+        <!-- Реки -->
+<li class="layer" data-layer="rivers">
+  <button type="button" class="layer-row layer-row--single glow-host" role="switch"
+          aria-checked="false" data-layer-switch="rivers">
+    <span class="icon-glow">🌊</span>
+    <span class="layer-name">Реки Кыргызстана</span>
+    <span class="switch" aria-hidden="true"></span>
+  </button>
+</li>
+
+      </ul>
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ===== Центральная область ===== -->
+    <main class="stage" id="stage">
+      <!-- Контейнер под карту. На втором этапе здесь появится Leaflet. -->
+      <div class="map" id="map" role="group" tabindex="0"
+           aria-label="Карта Кыргызстана. Стрелки двигают карту, плюс и минус меняют масштаб, ноль показывает всю страну.">
+
+        <!-- Сама карта (SVG, подписи и объекты) строится скриптом js/map.js внутри #map -->
+
+        <!-- Кнопки масштаба -->
+        <div class="map-controls" role="group" aria-label="Масштаб карты">
+          <button type="button" class="map-btn" id="zoom-in" aria-label="Приблизить"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+          <button type="button" class="map-btn" id="zoom-out" aria-label="Отдалить"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+          <button type="button" class="map-btn" id="zoom-fit" aria-label="Показать всю страну"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+
+        <!-- Источник данных. Лицензия требует указывать -->
+        <p class="map-attrib">Границы: geoBoundaries, © участники OpenStreetMap</p>
+
+        <!-- Слой поверх карты для всплывающих окон с информацией об объектах.
+             Окно ниже только образец оформления, пока скрыто. -->
+        <div class="map-overlay" id="map-overlay">
+          <section class="popup" id="demo-popup" hidden data-mineral="gold" aria-label="Пример окна с информацией об объекте">
+            <span class="icon-glow glow-always"><svg class="icon" aria-hidden="true"><use href="#gold"/></svg></span>
+            <h3 class="popup-title">Кумтор</h3>
+            <button type="button" class="icon-btn popup-close" id="demo-popup-close" aria-label="Закрыть окно">
+              <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+            </button>
+            <p class="popup-sub">Золото · Иссык-Кульская область</p>
+            <p class="popup-note">Пример: так будет выглядеть окно с информацией об объекте.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <noscript>
+    <p style="padding:16px">Для работы страницы нужен JavaScript. Включи его в настройках браузера.</p>
+  </noscript>
+
+  <script src="js/theme.js" defer></script>
+  <!-- Порядок важен: карта должна подписаться на события панели раньше, чем панель их отправит -->
+  <script src="data/kg-regions.js" defer></script>
+  <script src="js/map.js" defer></script>
+  <script src="data/minerals.js" defer></script>
+  <script src="data/rivers.js" defer></script>
+  <script src="js/sidebar.js" defer></script>
+
+  
+</body>
+</html>

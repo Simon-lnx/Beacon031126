@@ -1,0 +1,105 @@
+/* =========================================================
+   tokens.css: все цвета и размеры в одном месте.
+   Чтобы поменять вид сайта, чаще всего достаточно править этот файл.
+   ========================================================= */
+
+:root {
+  /* ----- Цвета иконок (одинаковы в обеих темах) ----- */
+  --blue:    #398BFF;
+  --violet:  #A16AFF;
+  --cyan:    #17C8D5;
+  --emerald: #32C995;
+  --amber:   #FFB83E;
+  --orange:  #FF8A4C;
+  --rose:    #FF5F86;
+  --magenta: #E65CC9;
+  --indigo:  #5B6CFF;
+  --lime:    #8BCB3C;
+  --coral:   #FF6B6B;
+  --slate:   #94A3B8;
+
+  /* Какой цвет у какого слоя и ископаемого */
+  --c-minerals:  var(--violet);
+  --c-regions:   var(--blue);
+  --c-districts: var(--cyan);
+
+  --c-gold:      var(--amber);
+  --c-metal:     var(--blue);
+  --c-coal:      var(--violet);
+  --c-lignite:   var(--orange);
+  --c-cement:    var(--magenta);
+  --c-antimony:  var(--emerald);
+  --c-mercury:   var(--indigo);
+  --c-aluminium: var(--cyan);
+  --c-oil:       var(--rose);
+  --c-gas:       var(--lime);
+  --c-tungsten:  var(--coral);
+  --c-marble:    var(--slate);
+
+  /* ----- Иконки ----- */
+  --icon-stroke: 2.25;   /* толщина линии: обычно 1.5-2, у нас чуть жирнее */
+  --icon-size: 22px;
+
+  /* ----- Размеры ----- */
+  --topbar-h: 56px;
+  --sidebar-w: 340px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+
+  /* ----- Шрифты ----- */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: ui-serif, Georgia, "Times New Roman", serif;
+
+  /* ----- Анимации ----- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: .15s;
+  --t-med: .25s;
+}
+
+/* ===== Светлая тема ===== */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg:          #FAF9F5;   /* основной фон, тёплый белый как в Claude. Нужен строго белый: #FFFFFF */
+  --bg-sidebar:  #F3F1EA;
+  --bg-raised:   #FFFFFF;
+  --bg-hover:    rgba(31, 30, 29, .06);
+  --text:        #1F1E1D;
+  --text-muted:  #6B6962;
+  --border:      rgba(31, 30, 29, .12);
+  --border-strong: rgba(31, 30, 29, .22);
+  --switch-off:  #CFCCC2;
+  --shadow:      0 8px 28px rgba(31, 30, 29, .12), 0 1px 3px rgba(31, 30, 29, .08);
+  --map-bg:      #EFEDE5;
+  --map-dot:     rgba(31, 30, 29, .14);
+  --land:        #FFFFFF;                 /* суша: светлее фона карты, как лист бумаги */
+  --land-edge:   #C7C3B6;                 /* внешний контур страны */
+  --region-line: rgba(31, 30, 29, .34);   /* границы областей */
+  --region-tint: 13%;                     /* насколько сильно окрашены области */
+  --glow-strength: 38%;
+  --focus:       #398BFF;
+}
+
+/* ===== Тёмная тема ===== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:          #262624;
+  --bg-sidebar:  #1F1E1D;
+  --bg-raised:   #30302E;
+  --bg-hover:    rgba(255, 255, 255, .07);
+  --text:        #F3F1EA;
+  --text-muted:  #A8A69E;
+  --border:      rgba(255, 255, 255, .10);
+  --border-strong: rgba(255, 255, 255, .20);
+  --switch-off:  #55544F;
+  --shadow:      0 10px 32px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .4);
+  --map-bg:      #1C1C1B;
+  --map-dot:     rgba(255, 255, 255, .12);
+  --land:        #30302E;
+  --land-edge:   #55544F;
+  --region-line: rgba(255, 255, 255, .30);
+  --region-tint: 12%;
+  --glow-strength: 52%;
+  --focus:       #6BA6FF;
+}

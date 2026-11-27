@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beacon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="lang" role="group" aria-label="Тил / Язык">
+    <button type="button" data-lang="ky" class="active">КЫ</button>
+    <button type="button" data-lang="ru">РУ</button>
+  </div>
+
+  <main>
+    <div class="cols">
+
+      <div class="col">
+        <a class="tile tile--geo" href="geography0.1/geography/index.html"
+           data-i18n-label="geo" aria-label="Кыргызстандын географиясы">
+          <img src="img/geo.svg" alt="">
+          <span class="label" data-i18n="geo">Кыргызстандын географиясы</span>
+        </a>
+
+        <button type="button" class="tile tile--geom tile--soon"
+                data-i18n-label="geom" aria-label="Геометрия">
+          <img src="img/geom.svg" alt="">
+          <span class="badge" data-i18n="soon">Жакында</span>
+          <span class="label" data-i18n="geom">Геометрия</span>
+        </button>
+      </div>
+
+      <div class="col col--offset">
+        <button type="button" class="tile tile--bio tile--soon"
+                data-i18n-label="bio" aria-label="Биология">
+          <img src="img/bio.svg" alt="">
+          <span class="badge" data-i18n="soon">Жакында</span>
+          <span class="label" data-i18n="bio">Биология</span>
+        </button>
+
+        <button type="button" class="tile tile--math tile--soon"
+                data-i18n-label="math" aria-label="Математика">
+          <img src="img/math.svg" alt="">
+          <span class="badge" data-i18n="soon">Жакында</span>
+          <span class="label" data-i18n="math">Математика</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Сюда позже: логотип университета, имя автора, ссылки -->
+  <footer class="bottom"></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="beascript.js"></script>
+</body>
+</html>
