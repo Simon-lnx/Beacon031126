@@ -61,22 +61,22 @@
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg:          #FAF9F5;   /* основной фон, тёплый белый как в Claude. Нужен строго белый: #FFFFFF */
-  --bg-sidebar:  #F3F1EA;
+  --bg:          #ffffff;   /* основной фон, тёплый белый как в Claude. Нужен строго белый: #FFFFFF */
+  --bg-sidebar:  #ffffff;
   --bg-raised:   #FFFFFF;
   --bg-hover:    rgba(31, 30, 29, .06);
   --text:        #1F1E1D;
   --text-muted:  #6B6962;
   --border:      rgba(31, 30, 29, .12);
   --border-strong: rgba(31, 30, 29, .22);
-  --switch-off:  #CFCCC2;
+  --switch-off:  #ffffff;
   --shadow:      0 8px 28px rgba(31, 30, 29, .12), 0 1px 3px rgba(31, 30, 29, .08);
-  --map-bg:      #EFEDE5;
+  --map-bg:      #ffffff;
   --map-dot:     rgba(31, 30, 29, .14);
   --land:        #FFFFFF;                 /* суша: светлее фона карты, как лист бумаги */
-  --land-edge:   #C7C3B6;                 /* внешний контур страны */
+  --land-edge:   #ffffff;                 /* внешний контур страны */
   --region-line: rgba(31, 30, 29, .34);   /* границы областей */
-  --region-tint: 13%;                     /* насколько сильно окрашены области */
+  --region-tint:  35%;                     /* насколько сильно окрашены области */
   --glow-strength: 38%;
   --focus:       #398BFF;
 }

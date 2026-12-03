@@ -272,4 +272,4 @@ button.switch { padding: 0; }
 
 @media (max-width: 820px) {
   .map-overlay { inset: 10px; }
-  
+}
