@@ -62,8 +62,8 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --bg:          #ffffff;   /* основной фон, тёплый белый как в Claude. Нужен строго белый: #FFFFFF */
-  --bg-sidebar:  #ffffff;
-  --bg-raised:   #FFFFFF;
+  --bg-sidebar:  #F7F5F0;
+  --bg-raised:   #CBC8D6;
   --bg-hover:    rgba(31, 30, 29, .06);
   --text:        #1F1E1D;
   --text-muted:  #6B6962;
