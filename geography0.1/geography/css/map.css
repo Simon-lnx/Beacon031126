@@ -180,3 +180,14 @@
   stroke-linejoin: round;
   opacity: .9;
 }
+
+/* ---------- Районы ---------- */
+.kg-district {
+  fill: none;
+  stroke: var(--region-line);
+  stroke-width: .65px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: .8;
+  pointer-events: none;
+}
